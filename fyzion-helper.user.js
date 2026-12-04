@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Fyzion+
 // @namespace    local.fyzion.helpers
-// @version      1.8.25
+// @version      1.8.26
 // @homepageURL  https://github.com/bruhaedwin/Fyzion_upravy
 // @description  Fyzion+ – společné menu vzhledu a volných termínů, nastavení a přenos mezi počítači.
 // @match        https://app.fyzion.cz/*
@@ -322,7 +322,7 @@
     return { slots: slots.slice(0, limit), more: more || slots.length > limit };
   }
   const PLUS_TIME_CSS = "/* Fyzion: casy pod udalostmi a nepruhlednym volnem.\n   Zkusebni varianta pro osu 00:00-24:00 po 15 minutach.\n   Pridat do existujiciho stylu omezeneho na web Fyzionu. */\n.fc:has(.fc-timegrid-slots tr:first-child [data-time=\"00:00:00\"]):has(.fc-timegrid-slots tr:last-child [data-time=\"23:45:00\"]):has(.fc-timegrid-slots tr:nth-child(96):last-child) .fc-timegrid-col:not(.fc-timegrid-axis) .fc-timegrid-col-frame::before {\n  content: \"\";\n  position: absolute;\n  inset: 0;\n  z-index: 0;\n  pointer-events: none;\n  background-image: url(\"data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22240%22%20height%3D%222765%22%20viewBox%3D%220%200%20240%202765%22%20preserveAspectRatio%3D%22none%22%3E%3Cg%20font-family%3D%22Arial%2Csans-serif%22%20font-size%3D%2210%22%20fill%3D%22%23777777%22%3E%3Ctext%20x%3D%226%22%20y%3D%2212%22%3E00%3A00%3C%2Ftext%3E%3Ctext%20x%3D%226%22%20y%3D%2240.802%22%3E00%3A15%3C%2Ftext%3E%3Ctext%20x%3D%226%22%20y%3D%2269.604%22%3E00%3A30%3C%2Ftext%3E%3Ctext%20x%3D%226%22%20y%3D%2298.406%22%3E00%3A45%3C%2Ftext%3E%3Ctext%20x%3D%226%22%20y%3D%22127.208%22%3E01%3A00%3C%2Ftext%3E%3Ctext%20x%3D%226%22%20y%3D%22156.01%22%3E01%3A15%3C%2Ftext%3E%3Ctext%20x%3D%226%22%20y%3D%22184.812%22%3E01%3A30%3C%2Ftext%3E%3Ctext%20x%3D%226%22%20y%3D%22213.615%22%3E01%3A45%3C%2Ftext%3E%3Ctext%20x%3D%226%22%20y%3D%22242.417%22%3E02%3A00%3C%2Ftext%3E%3Ctext%20x%3D%226%22%20y%3D%22271.219%22%3E02%3A15%3C%2Ftext%3E%3Ctext%20x%3D%226%22%20y%3D%22300.021%22%3E02%3A30%3C%2Ftext%3E%3Ctext%20x%3D%226%22%20y%3D%22328.823%22%3E02%3A45%3C%2Ftext%3E%3Ctext%20x%3D%226%22%20y%3D%22357.625%22%3E03%3A00%3C%2Ftext%3E%3Ctext%20x%3D%226%22%20y%3D%22386.427%22%3E03%3A15%3C%2Ftext%3E%3Ctext%20x%3D%226%22%20y%3D%22415.229%22%3E03%3A30%3C%2Ftext%3E%3Ctext%20x%3D%226%22%20y%3D%22444.031%22%3E03%3A45%3C%2Ftext%3E%3Ctext%20x%3D%226%22%20y%3D%22472.833%22%3E04%3A00%3C%2Ftext%3E%3Ctext%20x%3D%226%22%20y%3D%22501.635%22%3E04%3A15%3C%2Ftext%3E%3Ctext%20x%3D%226%22%20y%3D%22530.437%22%3E04%3A30%3C%2Ftext%3E%3Ctext%20x%3D%226%22%20y%3D%22559.24%22%3E04%3A45%3C%2Ftext%3E%3Ctext%20x%3D%226%22%20y%3D%22588.042%22%3E05%3A00%3C%2Ftext%3E%3Ctext%20x%3D%226%22%20y%3D%22616.844%22%3E05%3A15%3C%2Ftext%3E%3Ctext%20x%3D%226%22%20y%3D%22645.646%22%3E05%3A30%3C%2Ftext%3E%3Ctext%20x%3D%226%22%20y%3D%22674.448%22%3E05%3A45%3C%2Ftext%3E%3Ctext%20x%3D%226%22%20y%3D%22703.25%22%3E06%3A00%3C%2Ftext%3E%3Ctext%20x%3D%226%22%20y%3D%22732.052%22%3E06%3A15%3C%2Ftext%3E%3Ctext%20x%3D%226%22%20y%3D%22760.854%22%3E06%3A30%3C%2Ftext%3E%3Ctext%20x%3D%226%22%20y%3D%22789.656%22%3E06%3A45%3C%2Ftext%3E%3Ctext%20x%3D%226%22%20y%3D%22818.458%22%3E07%3A00%3C%2Ftext%3E%3Ctext%20x%3D%226%22%20y%3D%22847.26%22%3E07%3A15%3C%2Ftext%3E%3Ctext%20x%3D%226%22%20y%3D%22876.062%22%3E07%3A30%3C%2Ftext%3E%3Ctext%20x%3D%226%22%20y%3D%22904.865%22%3E07%3A45%3C%2Ftext%3E%3Ctext%20x%3D%226%22%20y%3D%22933.667%22%3E08%3A00%3C%2Ftext%3E%3Ctext%20x%3D%226%22%20y%3D%22962.469%22%3E08%3A15%3C%2Ftext%3E%3Ctext%20x%3D%226%22%20y%3D%22991.271%22%3E08%3A30%3C%2Ftext%3E%3Ctext%20x%3D%226%22%20y%3D%221020.073%22%3E08%3A45%3C%2Ftext%3E%3Ctext%20x%3D%226%22%20y%3D%221048.875%22%3E09%3A00%3C%2Ftext%3E%3Ctext%20x%3D%226%22%20y%3D%221077.677%22%3E09%3A15%3C%2Ftext%3E%3Ctext%20x%3D%226%22%20y%3D%221106.479%22%3E09%3A30%3C%2Ftext%3E%3Ctext%20x%3D%226%22%20y%3D%221135.281%22%3E09%3A45%3C%2Ftext%3E%3Ctext%20x%3D%226%22%20y%3D%221164.083%22%3E10%3A00%3C%2Ftext%3E%3Ctext%20x%3D%226%22%20y%3D%221192.885%22%3E10%3A15%3C%2Ftext%3E%3Ctext%20x%3D%226%22%20y%3D%221221.687%22%3E10%3A30%3C%2Ftext%3E%3Ctext%20x%3D%226%22%20y%3D%221250.49%22%3E10%3A45%3C%2Ftext%3E%3Ctext%20x%3D%226%22%20y%3D%221279.292%22%3E11%3A00%3C%2Ftext%3E%3Ctext%20x%3D%226%22%20y%3D%221308.094%22%3E11%3A15%3C%2Ftext%3E%3Ctext%20x%3D%226%22%20y%3D%221336.896%22%3E11%3A30%3C%2Ftext%3E%3Ctext%20x%3D%226%22%20y%3D%221365.698%22%3E11%3A45%3C%2Ftext%3E%3Ctext%20x%3D%226%22%20y%3D%221394.5%22%3E12%3A00%3C%2Ftext%3E%3Ctext%20x%3D%226%22%20y%3D%221423.302%22%3E12%3A15%3C%2Ftext%3E%3Ctext%20x%3D%226%22%20y%3D%221452.104%22%3E12%3A30%3C%2Ftext%3E%3Ctext%20x%3D%226%22%20y%3D%221480.906%22%3E12%3A45%3C%2Ftext%3E%3Ctext%20x%3D%226%22%20y%3D%221509.708%22%3E13%3A00%3C%2Ftext%3E%3Ctext%20x%3D%226%22%20y%3D%221538.51%22%3E13%3A15%3C%2Ftext%3E%3Ctext%20x%3D%226%22%20y%3D%221567.312%22%3E13%3A30%3C%2Ftext%3E%3Ctext%20x%3D%226%22%20y%3D%221596.115%22%3E13%3A45%3C%2Ftext%3E%3Ctext%20x%3D%226%22%20y%3D%221624.917%22%3E14%3A00%3C%2Ftext%3E%3Ctext%20x%3D%226%22%20y%3D%221653.719%22%3E14%3A15%3C%2Ftext%3E%3Ctext%20x%3D%226%22%20y%3D%221682.521%22%3E14%3A30%3C%2Ftext%3E%3Ctext%20x%3D%226%22%20y%3D%221711.323%22%3E14%3A45%3C%2Ftext%3E%3Ctext%20x%3D%226%22%20y%3D%221740.125%22%3E15%3A00%3C%2Ftext%3E%3Ctext%20x%3D%226%22%20y%3D%221768.927%22%3E15%3A15%3C%2Ftext%3E%3Ctext%20x%3D%226%22%20y%3D%221797.729%22%3E15%3A30%3C%2Ftext%3E%3Ctext%20x%3D%226%22%20y%3D%221826.531%22%3E15%3A45%3C%2Ftext%3E%3Ctext%20x%3D%226%22%20y%3D%221855.333%22%3E16%3A00%3C%2Ftext%3E%3Ctext%20x%3D%226%22%20y%3D%221884.135%22%3E16%3A15%3C%2Ftext%3E%3Ctext%20x%3D%226%22%20y%3D%221912.937%22%3E16%3A30%3C%2Ftext%3E%3Ctext%20x%3D%226%22%20y%3D%221941.74%22%3E16%3A45%3C%2Ftext%3E%3Ctext%20x%3D%226%22%20y%3D%221970.542%22%3E17%3A00%3C%2Ftext%3E%3Ctext%20x%3D%226%22%20y%3D%221999.344%22%3E17%3A15%3C%2Ftext%3E%3Ctext%20x%3D%226%22%20y%3D%222028.146%22%3E17%3A30%3C%2Ftext%3E%3Ctext%20x%3D%226%22%20y%3D%222056.948%22%3E17%3A45%3C%2Ftext%3E%3Ctext%20x%3D%226%22%20y%3D%222085.75%22%3E18%3A00%3C%2Ftext%3E%3Ctext%20x%3D%226%22%20y%3D%222114.552%22%3E18%3A15%3C%2Ftext%3E%3Ctext%20x%3D%226%22%20y%3D%222143.354%22%3E18%3A30%3C%2Ftext%3E%3Ctext%20x%3D%226%22%20y%3D%222172.156%22%3E18%3A45%3C%2Ftext%3E%3Ctext%20x%3D%226%22%20y%3D%222200.958%22%3E19%3A00%3C%2Ftext%3E%3Ctext%20x%3D%226%22%20y%3D%222229.76%22%3E19%3A15%3C%2Ftext%3E%3Ctext%20x%3D%226%22%20y%3D%222258.562%22%3E19%3A30%3C%2Ftext%3E%3Ctext%20x%3D%226%22%20y%3D%222287.365%22%3E19%3A45%3C%2Ftext%3E%3Ctext%20x%3D%226%22%20y%3D%222316.167%22%3E20%3A00%3C%2Ftext%3E%3Ctext%20x%3D%226%22%20y%3D%222344.969%22%3E20%3A15%3C%2Ftext%3E%3Ctext%20x%3D%226%22%20y%3D%222373.771%22%3E20%3A30%3C%2Ftext%3E%3Ctext%20x%3D%226%22%20y%3D%222402.573%22%3E20%3A45%3C%2Ftext%3E%3Ctext%20x%3D%226%22%20y%3D%222431.375%22%3E21%3A00%3C%2Ftext%3E%3Ctext%20x%3D%226%22%20y%3D%222460.177%22%3E21%3A15%3C%2Ftext%3E%3Ctext%20x%3D%226%22%20y%3D%222488.979%22%3E21%3A30%3C%2Ftext%3E%3Ctext%20x%3D%226%22%20y%3D%222517.781%22%3E21%3A45%3C%2Ftext%3E%3Ctext%20x%3D%226%22%20y%3D%222546.583%22%3E22%3A00%3C%2Ftext%3E%3Ctext%20x%3D%226%22%20y%3D%222575.385%22%3E22%3A15%3C%2Ftext%3E%3Ctext%20x%3D%226%22%20y%3D%222604.187%22%3E22%3A30%3C%2Ftext%3E%3Ctext%20x%3D%226%22%20y%3D%222632.99%22%3E22%3A45%3C%2Ftext%3E%3Ctext%20x%3D%226%22%20y%3D%222661.792%22%3E23%3A00%3C%2Ftext%3E%3Ctext%20x%3D%226%22%20y%3D%222690.594%22%3E23%3A15%3C%2Ftext%3E%3Ctext%20x%3D%226%22%20y%3D%222719.396%22%3E23%3A30%3C%2Ftext%3E%3Ctext%20x%3D%226%22%20y%3D%222748.198%22%3E23%3A45%3C%2Ftext%3E%3C%2Fg%3E%3C%2Fsvg%3E\");\n  background-repeat: no-repeat;\n background-size: 240px 100%;\nbackground-position: left top;\n}";
-  const PLUS_VERSION = '1.8.25';
+  const PLUS_VERSION = '1.8.26';
   const PLUS_KEY = 'fyzion-plus-preferences-v1';
   const PLUS_DEFAULTS = Object.freeze({rangeExpanded:true,nearestVisit:true,voucherCounter:true,therapistAutoHide:true,calendarWeekLabel:true,includeOvertime:true,blockTs:true,blockBorovany:false,firstWithin40:false,seriesModule:false,seriesCount:5,seriesSingle:true,therapistsModule:true,bookingModule:true,hideNativeVisitButton:false,showPreparationMessages:true,contrast:true,hidePopup:true,timeLabels:true,hideVisitStatus:true,insuranceCodes:true,hatch:true,cashHighlight:true,
     offColor:'#bfc3ca',hatchColor:'#b9ddf5',cashColor:'#ffe0a3',duration:30,days:90,position:null});
@@ -422,7 +422,7 @@
     return best?.row||null;
   }
   function installNearestVisit(getSettings){
-    const cls='fyzion-plus-nearest-visit';let context='',marked=null,queued=false,job=0,started=false,internal=false;
+    const cls='fyzion-plus-nearest-visit';let context='',marked=null,queued=false,job=0,started=false,internal=false, running=false, blocked=false, foundTime=null;
     const style=document.createElement('style');style.textContent=`.${cls}>td,.${cls}>[role="cell"]{background:#e2f5e9!important;color:#163d2b!important}.${cls}>:first-child{box-shadow:inset 4px 0 #24965a}`;document.head.append(style);
     const visible=n=>!!n?.getClientRects().length&&getComputedStyle(n).visibility!=='hidden'&&!n.closest('[aria-hidden="true"], [hidden]');
     const clean=t=>String(t||'').trim().normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
@@ -447,7 +447,7 @@
     let panel=null, hideTimer=null;
     function progress(message,done=false){
       clearTimeout(hideTimer);
-      if(!panel){panel=document.createElement('div');panel.style.cssText='position:fixed;top:76px;right:20px;z-index:2147483640;width:280px;padding:12px 14px;background:#fff;color:#194438;border:1px solid #b8d9cb;border-radius:9px;box-shadow:0 4px 18px #0002;font:13px system-ui';panel.innerHTML='<div style="display:flex;align-items:center;gap:8px"><span data-message style="flex:1"></span><button type="button" style="border:0;background:transparent;color:inherit;cursor:pointer;font-size:18px" aria-label="Zastavit hledání">×</button></div><progress style="width:100%;height:8px;accent-color:#24965a;margin-top:8px"></progress>';panel.querySelector('button').onclick=()=>{job++;hideProgress();};document.body.append(panel);}
+      if(!panel){panel=document.createElement('div');panel.style.cssText='position:fixed;top:76px;right:20px;z-index:2147483640;width:280px;padding:12px 14px;background:#fff;color:#194438;border:1px solid #b8d9cb;border-radius:9px;box-shadow:0 4px 18px #0002;font:13px system-ui';panel.innerHTML='<div style="display:flex;align-items:center;gap:8px"><span data-message style="flex:1"></span><button type="button" style="border:0;background:transparent;color:inherit;cursor:pointer;font-size:18px" aria-label="Zastavit hledání">×</button></div><progress style="width:100%;height:8px;accent-color:#24965a;margin-top:8px"></progress>';panel.querySelector('button').onclick=()=>{job++;running=false;blocked=true;hideProgress();};document.body.append(panel);}
       panel.querySelector('[data-message]').textContent=message;const bar=panel.querySelector('progress');if(done){bar.max=1;bar.value=1;hideTimer=setTimeout(hideProgress,2200);}else bar.removeAttribute('value');
     }
     function hideProgress(){clearTimeout(hideTimer);panel?.remove();panel=null;}
@@ -456,7 +456,7 @@
     const signature=t=>rows(t).map(rowText).join('\n');
     async function move(dir,id){const t=table(),p=t&&pager(t);if(!p||!valid(id))return false;const b=p[dir],target=p.page+(dir==='next'?1:-1),old=signature(t);if(!b||b.disabled||b.getAttribute('aria-disabled')==='true')return false;
       internal=true;try{b.click();}finally{internal=false;}
-      let last='',stable=0;for(let i=0;i<200&&valid(id);i++){await sleep(50);const nt=table(),np=nt&&pager(nt);if(!nt||np?.page!==target||nt.closest('[aria-busy="true"]'))continue;const s=signature(nt);if(!s||s===old){stable=0;continue;}if(s===last)stable++;else{last=s;stable=0;}if(stable>=2)return true;}return false;
+      let last='',stable=0;for(let i=0;i<100&&valid(id);i++){await sleep(50);const nt=table(),np=nt&&pager(nt);if(!nt||np?.page!==target||nt.closest('[aria-busy="true"]'))continue;const s=signature(nt);if(!s||s===old){stable=0;continue;}if(s===last)stable++;else{last=s;stable=0;}if(stable>=1)return true;}return false;
     }
     // Increase page size through the native control, if the table exposes one.
     async function expandPage(id){
@@ -473,38 +473,59 @@
         opts.sort((a,b)=>+b.textContent.trim()-+a.textContent.trim());if(opts.length>=2){opts[0].click();chosen=true;}else{control.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',bubbles:true}));return false;}
       }
       if(!chosen)return false;
-      let last='',stable=0;for(let i=0;i<160&&valid(id);i++){await sleep(50);const nt=table(),np=nt&&pager(nt);if(!nt||nt.closest('[aria-busy="true"]')||np?.total===p.total)continue;const sig=signature(nt);if(!sig||sig===old)continue;if(sig===last)stable++;else{last=sig;stable=0;}if(stable>=2)return true;}throw Error('Změna velikosti stránky nebyla potvrzena');
+      let last='',stable=0;for(let i=0;i<35&&valid(id);i++){await sleep(50);const nt=table(),np=nt&&pager(nt);if(!nt||nt.closest('[aria-busy="true"]'))continue;const sig=signature(nt);if(!sig||sig===old)continue;if(sig===last)stable++;else{last=sig;stable=0;}if(stable>=1)return true;}return false;
     }
     function bounds(t){const times=rows(t).map(r=>visitRowTime(rowText(r),0));if(!times.length||times.some(x=>x===null))return null;return {min:Math.min(...times),max:Math.max(...times),desc:times.every((x,i)=>!i||x<=times[i-1]),asc:times.every((x,i)=>!i||x>=times[i-1])};}
+    function mark(r){clear();marked=r;r.classList.add(cls);r.setAttribute('data-fyzion-nearest','true');if(!r.title)r.title='Nejbližší návštěva';r.scrollIntoView({block:'center',inline:'nearest',behavior:'auto'});}
     async function search(id){
-      const now=Date.now();let t=table();if(!t)return;let p=pager(t),best=null,order=null,prior=null;
-      progress('Hledám nejbližší návštěvu…');
+      const now=Date.now();let t=table(),p=t&&pager(t),best=null,order=null,prior=null,dir=null;
+      if(!t)return;running=true;progress('Hledám nejbližší návštěvu…');
       try{
         if(p?.total>1)await expandPage(id);if(!valid(id))return;
-        t=table();p=t&&pager(t);
-        while(p&&p.page>1){progress(`Přecházím na začátek · ${p.page}/${p.total}`);if(!await move('prev',id))throw Error('Stránkování');t=table();p=t&&pager(t);}
+        // Start on the current page; walk toward the time boundary, not page one.
+        const seen=new Set();
         for(let count=0;count<1000&&valid(id);count++){
-          t=table();if(!t)throw Error('Tabulka zmizela');p=pager(t);progress(`Hledám termín · strana ${p?.page||1}/${p?.total||1}`);
+          t=table();if(!t)throw Error('Tabulka zmizela');p=pager(t);const page=p?.page||1;
+          if(seen.has(page))break;seen.add(page);
+          progress(`Hledám termín · strana ${page}/${p?.total||1}`);
           const range=bounds(t),r=nearestVisitRow(rows(t),now),time=r&&visitRowTime(rowText(r),now);
-          if(count===0)order=range?.desc&&!range.asc?'desc':range?.asc&&!range.desc?'asc':null;
-          else if(!range||!prior||(order==='desc'&&(!range.desc||range.max>prior.min))||(order==='asc'&&(!range.asc||range.min<prior.max)))order=null;
-          if(r&&time!==null&&(!best||time<best.time))best={time,page:p?.page||1};
-          // In date order no later page can improve the result beyond this boundary.
-          if((order==='desc'&&range.min<now)||(order==='asc'&&best))break;
-          prior=range;if(!p||p.page>=p.total)break;if(!await move('next',id))throw Error('Stránkování');
+          if(r&&time!==null&&(!best||time<best.time))best={time,page};
+          if(!order&&range)order=range.desc&&!range.asc?'desc':range.asc&&!range.desc?'asc':null;
+          if(!p||p.total<=1)break;
+          if(!range||!order){ // Unknown ordering: examine remaining pages conservatively.
+            dir=page<p.total&&!seen.has(page+1)?'next':page>1&&!seen.has(page-1)?'prev':null;
+          }else{
+            const older=order==='desc'?'next':'prev',newer=older==='next'?'prev':'next';
+            if(range.min<now&&range.max>=now&&best)break;
+            if(range.max<now){if(best)break;dir=newer;}
+            else if(range.min>=now){if(prior&&prior.max<now&&best)break;dir=older;}
+            else dir=newer; // Mixed page with only cancelled future rows.
+          }
+          prior=range;
+          if(!dir||(dir==='next'&&page>=p.total)||(dir==='prev'&&page<=1))break;
+          if(seen.has(page+(dir==='next'?1:-1)))break;
+          if(!await move(dir,id))throw Error('Stránkování');
         }
         if(!valid(id))return;
-        const target=best?.page||1;
-        while((p=table()&&pager(table()))&&p.page!==target){progress(`Otevírám výsledek · ${p.page}/${p.total}`);if(!await move(p.page>target?'prev':'next',id))throw Error('Stránkování');}
-        if(!valid(id))return;if(!best){progress('Žádná nadcházející návštěva',true);return;}
-        t=table();const r=t&&nearestVisitRow(rows(t),now);if(!r||visitRowTime(rowText(r),now)!==best.time)throw Error('Výsledek se změnil');
-        clear();marked=r;r.classList.add(cls);r.setAttribute('data-fyzion-nearest','true');if(!r.title)r.title='Nejbližší návštěva';r.scrollIntoView({block:'center',inline:'nearest',behavior:'auto'});progress('Nejbližší návštěva nalezena',true);
-      }catch(e){if(valid(id)){progress('Hledání nedokončeno',true);console.warn('Fyzion+ návštěvy:',e);}}
+        if(!best){progress('Žádná nadcházející návštěva',true);return;}
+        while((p=table()&&pager(table()))&&p.page!==best.page){progress(`Otevírám termín · ${p.page}/${p.total}`);if(!await move(p.page>best.page?'prev':'next',id))throw Error('Stránkování');}
+        if(!valid(id))return;t=table();const r=t&&nearestVisitRow(rows(t),now);if(!r||visitRowTime(rowText(r),now)!==best.time)throw Error('Výsledek se změnil');
+        foundTime=best.time;mark(r);progress('Nejbližší návštěva nalezena',true);
+      }catch(e){if(valid(id)){progress('Hledání nedokončeno – zkuste tlačítko znovu',true);console.warn('Fyzion+ návštěvy:',e);}}
+      finally{if(id===job)running=false;}
     }
-    function sync(){queued=false;const key=getSettings().nearestVisit?active():'';if(key!==context){job++;hideProgress();clear();context=key;started=false;}if(!key||started||!table()||!rows(table()).length)return;started=true;const id=++job;setTimeout(()=>{if(valid(id))search(id).catch(e=>console.warn('Fyzion+ návštěvy:',e));},80);}
+    let jump=null;
+    function launch(){if(!context||running)return;blocked=false;started=true;foundTime=null;const id=++job;running=true;setTimeout(()=>{if(valid(id))search(id);else if(id===job)running=false;},60);}
+    function sync(){queued=false;const key=getSettings().nearestVisit?active():'';if(key!==context){job++;hideProgress();clear();context=key;started=false;running=false;blocked=false;foundTime=null;}
+      if(!key){jump?.remove();jump=null;return;}
+      const t=table();if(!t)return;
+      if(!jump){jump=document.createElement('button');jump.type='button';jump.textContent='↳ Nejbližší termín';jump.style.cssText='position:fixed;right:20px;bottom:90px;z-index:2147483639;background:#16734c;color:white;border:0;border-radius:8px;padding:9px 14px;cursor:pointer;font:600 13px system-ui;box-shadow:0 2px 8px #0002';jump.onclick=()=>{if(running)return;if(marked?.isConnected&&foundTime>=Date.now()){mark(marked);return;}launch();};document.body.append(jump);}
+      if(!started&&!blocked&&rows(t).length)launch();
+      if(!running&&foundTime!==null&&!marked?.isConnected&&!blocked){const r=nearestVisitRow(rows(t));if(r&&visitRowTime(rowText(r))===foundTime)mark(r);}
+    }
     function schedule(){if(!queued){queued=true;requestAnimationFrame(sync);}}
     new MutationObserver(schedule).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['aria-selected','aria-hidden','class','hidden']});
-    document.addEventListener('click',e=>{if(!internal&&started&&e.isTrusted){const t=table(),p=t&&pager(t);if(p&&(p.prev.contains(e.target)||p.next.contains(e.target))){job++;hideProgress();clear();}}schedule();},true);window.addEventListener('popstate',schedule);setInterval(schedule,1000);schedule();
+    document.addEventListener('click',e=>{if(!internal&&e.isTrusted){const tab=e.target.closest('[role="tab"],.q-tab,a');if(tab&&clean(tab.textContent)==='navstevy'&&context&&!running){started=false;blocked=false;} }if(!internal&&started&&e.isTrusted){const t=table(),p=t&&pager(t);if(p&&(p.prev.contains(e.target)||p.next.contains(e.target))){job++;running=false;blocked=true;hideProgress();clear();}}schedule();},true);window.addEventListener('popstate',schedule);setInterval(schedule,1000);schedule();
   }
 
   function makeAppearance(settings, href) {
