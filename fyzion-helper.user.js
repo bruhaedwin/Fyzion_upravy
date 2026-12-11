@@ -2108,6 +2108,87 @@
       return changeTherapists(mode);
     };
     el('cancel').onclick = () => {controller?.abort();preparationController?.abort();};
+    // FYZION_NEAREST_FREE_TILE_V1: independent quick search, no changes to main search settings.
+    (() => {
+      const row = el('tile-row');
+      if (!row || !row.parentElement || root.getElementById('quick-nearest-free')) return;
+      const tile = document.createElement('section'); tile.id='quick-nearest-free'; tile.hidden=true;
+      tile.style.cssText='width:260px;max-width:calc(100vw - 24px);background:#fff;color:#34454c;border:1px solid #e8c5d1;border-radius:10px;padding:10px;box-shadow:0 3px 12px #0002;display:grid;gap:6px;';
+      const title=document.createElement('strong'); title.textContent='Nejbližší volný termín';
+      title.style.cssText='font-size:13px;font-weight:600;';
+      const select=document.createElement('select'); select.setAttribute('aria-label','Terapeut pro nejbližší volný termín');
+      select.style.cssText='width:100%;margin:0;padding:6px;border:1px solid #ddd;border-radius:6px;background:white;color:#34454c;';
+      const button=document.createElement('button'); button.type='button'; button.textContent='Najít nejbližší termín';
+      button.style.cssText='width:100%;margin:0;padding:8px 6px;border:0;border-radius:7px;background:#a52352;color:white;font-size:13px;white-space:normal;';
+      const note=document.createElement('small'); note.setAttribute('role','status'); note.setAttribute('aria-live','polite');
+      note.style.cssText='color:#606a70;font-size:11px;line-height:1.35;'; note.textContent='Souvislých 30 min · od aktuálního času';
+      const cancel=document.createElement('button');cancel.type='button';cancel.textContent='Zrušit hledání';cancel.hidden=true;
+      cancel.style.cssText='padding:5px;border:1px solid #ddd;border-radius:6px;background:white;color:#34454c;';
+      tile.append(title,select,button,note,cancel);
+      if(getComputedStyle(row.parentElement).flexDirection==='column-reverse')row.before(tile);else row.after(tile);
+      const key='fyzion-plus-quick-nearest-therapist-v1';
+      let chosen='', signature='', found=null, foundAt=0, foundChanges=null, foundOvertime=null, running=false, abort=null;
+      try{chosen=localStorage.getItem(key)||'';}catch(_){}
+      const dayFmt=new Intl.DateTimeFormat('cs-CZ',{timeZone:'Europe/Prague',weekday:'short',day:'numeric',month:'numeric',year:'numeric'});
+      const timeFmt=new Intl.DateTimeFormat('cs-CZ',{timeZone:'Europe/Prague',hour:'2-digit',minute:'2-digit'});
+      const format=s=>dayFmt.format(s.start)+' · '+timeFmt.format(s.start)+'–'+timeFmt.format(s.end);
+      function invalidate(message){found=null;button.textContent='Najít nejbližší termín';if(message)note.textContent=message;}
+      function sync(){
+        const visible=!row.hidden&&!el('toggle').hidden&&/^\/calendar(?:\/|$)/.test(location.pathname);
+        tile.hidden=!visible; if(!visible){if(running)abort?.abort();return;}
+        const list=(state.resources||[]).filter(r=>r.id&&!permanentlyHidden.has(r.id));
+        const next=JSON.stringify(list.map(r=>[r.id,r.title]));
+        if(next!==signature&&!running){
+          signature=next;const options=[new Option('Vyberte terapeuta…',''),...list.map(r=>new Option(r.title||'Terapeut',r.id))];
+          select.replaceChildren(...options);select.value=list.some(r=>r.id===chosen)?chosen:'';
+          if(found&&found.resourceId!==select.value)invalidate('Vyberte terapeuta.');
+        }
+        if(found&&!running&&(found.start<=Date.now()||Date.now()-foundAt>=120000||foundChanges!==state.changes||foundOvertime!==preferences.includeOvertime))invalidate('Dostupnost se mohla změnit. Vyhledejte znovu.');
+        const ready=!!state.transport&&!!state.resources&&!state.pending.size;
+        select.disabled=running||searching||navigating||!list.length;
+        button.disabled=running||searching||navigating||!ready||!select.value;
+        button.style.opacity=button.disabled?'0.65':'1';
+      }
+      async function run(openIfSame){
+        if(running||searching||navigating||!select.value||!state.transport||state.pending.size)return;
+        const previous=openIfSame?found:null,id=select.value,changes=state.changes,includeOvertime=preferences.includeOvertime;
+        running=true;navigating=true;found=null;abort=new AbortController();const signal=abort.signal;
+        const timer=setTimeout(()=>abort?.abort(),Math.max(30000,Number(TIMEOUTS.search)||30000));
+        const check=()=>{if(signal.aborted||changes!==state.changes||!/^\/calendar(?:\/|$)/.test(location.pathname)||permanentlyHidden.has(id))throw Error('Hledání přerušeno. Zkuste znovu.');};
+        button.textContent='Ověřuji dostupnost…';note.textContent='Načítám aktuální rozvrh…';cancel.hidden=false;
+        try{
+          render();sync();
+          const auth={headers:new Headers(state.transport.headers),credentials:state.transport.credentials};
+          const resources=arrayOf(await readApi('https://api.fyzion.cz/v1/calendar-users/resources/',auth,signal));check();
+          const matches=resources.filter(r=>r.id===id);
+          if(matches.length!==1)throw Error('Terapeuta nelze jednoznačně ověřit.');
+          const date=parts(Date.now()).date,chunks=rangeChunks(date,180);let candidate=null;
+          for(let index=0;index<chunks.length;index++){
+            check();const chunk=chunks[index];
+            note.textContent='Kontroluji '+dayFmt.format(chunk.from)+' až '+dayFmt.format(chunk.to-1)+'…';
+            const url=new URL('https://api.fyzion.cz/v1/calendar-users/events/');
+            url.searchParams.set('start',new Date(chunk.from).toISOString());url.searchParams.set('end',new Date(chunk.to).toISOString());url.searchParams.append('user_ids',id);
+            const events=availabilityOnly(arrayOf(await readApi(url,auth,signal)));check();
+            const result=findAllSlots({resources:matches,events,from:chunk.from,to:chunk.to,duration:30,now:Date.now(),limit:1,patientPreferences:null,includeOvertime,blocking:preferences});
+            if(result.slots.length){candidate=result.slots[0];break;}
+          }
+          check();
+          if(!candidate){invalidate('Žádný ověřený 30minutový termín v následujících 180 dnech.');return;}
+          if(candidate.start<=Date.now())throw Error('Termín právě začal. Vyhledejte znovu.');
+          found=candidate;foundAt=Date.now();foundChanges=changes;foundOvertime=includeOvertime;
+          button.textContent=format(candidate);
+          if(previous&&previous.start===candidate.start&&previous.resourceId===candidate.resourceId){
+            cancel.hidden=true;note.textContent='Otevírám termín v kalendáři…';
+            note.textContent=await navigateToSlot(candidate,id);
+          }else note.textContent=previous?'Nejbližší termín se změnil. Kliknutím otevřete nový.':'30 min · kliknutím ověřit a otevřít v kalendáři';
+        }catch(e){invalidate(signal.aborted?'Hledání zrušeno nebo vypršel čas.':'Nelze ověřit: '+e.message);}
+        finally{clearTimeout(timer);abort=null;running=false;navigating=false;cancel.hidden=true;render();sync();}
+      }
+      select.onchange=()=>{chosen=select.value;try{localStorage.setItem(key,chosen);}catch(_){}invalidate('Souvislých 30 min · od aktuálního času');sync();if(chosen)void run(false);};
+      button.onclick=()=>void run(!!found);cancel.onclick=()=>abort?.abort();
+      sync();setInterval(sync,500);
+    })();
+
     el('search').onclick = async () => {
       clear(); render();
       if (el('search').disabled) return;
