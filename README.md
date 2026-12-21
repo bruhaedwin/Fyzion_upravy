@@ -1,155 +1,133 @@
-# Fyzion+
-
-Doplněk pro [Fyzion](https://app.fyzion.cz/) do desktopového prohlížeče. Hledá volné termíny, navrhuje série návštěv, připravuje formulář návštěvy a upravuje vzhled kalendáře.
-
-**Doporučená verze: stable 1.8.19. Fyzion+ 2 je ve vývoji.**
-
-## Instalace a aktualizace
-
-1. Nainstalujte [Tampermonkey](https://www.tampermonkey.net/).
-2. Otevřete [Fyzion+ stable](https://raw.githubusercontent.com/bruhaedwin/Fyzion_upravy/main/fyzion-helper.user.js) a potvrďte instalaci nebo aktualizaci.
-3. Obnovte otevřené stránky Fyzionu a otevřete kalendář terapeutů.
-
-Pokud se místo instalace zobrazí kód, vložte celý obsah do skriptu v Tampermonkey a uložte. Verzi najdete pod tlačítkem **+**, vedle nadpisu **Nastavení Fyzion+**.
-
-Ponechte zapnutou jen jednu verzi Fyzion+. Starý styl pro Stylus vypněte, pokud přepisuje nastavení vzhledu. Před aktualizací si můžete uložit dosavadní skript a exportovat nastavení přes **+ → Přenos na jiný počítač**.
-
-[Fyzion+ 2 — vývojová verze](https://raw.githubusercontent.com/bruhaedwin/Fyzion_upravy/main/fyzion-plus-beta-parallel.user.js) je určená k testování. Tento návod popisuje stable. Obě verze sdílejí místní nastavení; při přepínání vypněte druhou verzi a obnovte všechny stránky Fyzionu. Pro návrat použijte stable nebo uloženou kopii skriptu.
-
-## Novinky
-
-- **1.8.19:** zvýraznění událostí se štítkem KEŠ s vlastní barvou.
-- **1.8.18:** události „Pracuje v TS“ blokují nabízené termíny i tehdy, když jsou vedené jako přesčas.
-- **1.8.17:** číslo verze je uvnitř nastavení vedle nadpisu.
-
-## Volné termíny
-
-Dlaždici **Volné termíny** najdete v kalendáři. Na kartě klienta použijte **Najít termín**.
-
-1. Vyberte terapeuta nebo **Všichni** a označte osoby, které chcete prohledat.
-2. Zvolte délku návštěvy a datum **Hledat od**. Dostupné délky jsou 15, 30, 45 a 60 minut.
-3. Případně omezte dny a časy podle dostupnosti klienta.
-4. Klikněte na **Najít termíny**.
-
-Rozsah hledání nastavíte v **+ → Výchozí hledání**, od 1 do 180 dní. Kliknutí na nalezený čas otevře kalendář. **Náhled** ukáže pracovní dobu a obsazenost terapeuta. Výsledky starší než dvě minuty vyhledejte znovu.
-
-### Přesčasy a blokace
-
-Volba **+ → Moduly → Zahrnout nepravidelnou pracovní dobu (přesčas)** rozšíří hledání o nepravidelné ordinační hodiny, i ve dnech bez běžné směny. Po vypnutí se hledá jen v pravidelném rozvrhu.
-
-**Oběd** a **Pracuje v TS** vždy blokují svůj interval, i při zapnutých přesčasech a při označení události jako přesčas. Návštěva může končit na začátku blokace nebo začínat na jejím konci. Blokace platí pro příslušného terapeuta a kontrolují se také u sérií, alternativ a před přípravou návštěvy.
-
-### Série návštěv
-
-Zapněte **+ → Moduly → Naplánovat sérii termínů**, nastavte počet návštěv a případně hledání u jednoho terapeuta. Mezi návštěvami zůstává alespoň jeden celý volný den.
-
-**Alternativy** nabídnou jiný čas nebo den. **Přidat termín** doplňuje návštěvy za poslední datum návrhu, v původním rozsahu hledání. Pokud vhodný termín chybí, zvětšete rozsah a spusťte hledání znovu.
-
-Série je návrh. Návštěvy se neukládají hromadně.
-
-### Obnovení zadání
-
-Po obnovení stránky lze použít **Obnovit poslední nastavená data**. Vrátí pole hledání, nikoli staré výsledky. Potom spusťte nové hledání.
-
-Zadání se uchovává v otevřené kartě prohlížeče, zvlášť pro kalendář a jednotlivé klienty. Po zavření karty nemusí být dostupné a není součástí exportu nastavení.
-
-## FT poukazy
-
-### První návštěva do 40 dní
-
-Ve Volných termínech zapněte **První návštěva do 40 dní** a vyplňte **Vystavení FT poukazu**. Poslední povolený den je datum vystavení + 40 kalendářních dní včetně. U série se omezení týká první návštěvy.
-
-Bez platného data se při zapnuté volbě hledání nespustí. Datum se nepředvyplňuje dneškem a při změně klienta se vymaže.
-
-### Počítadlo v nové návštěvě
-
-Pod datem a časem návštěvy je pole **Vystavení FT poukazu** a počet dní do zvolené návštěvy. Den vystavení je den 0, čtyřicátý den je poslední v limitu. Od 41. dne se zobrazí upozornění. Počítadlo návštěvu neukládá ani neblokuje její uložení.
-
-### Počet návštěv a kontrola při přijetí FT
-
-V rozbaleném poukazu v sekci **Výkony** se zobrazuje **Počet návštěv**. Počítají se návštěvy s alespoň jedním zapsaným výkonem daného FT. Více výkonů při jedné návštěvě se počítá jednou; samotný naplánovaný termín se nezapočítá. Při neúplných datech se zobrazí **Nelze ověřit**.
-
-Při přidání nebo úpravě poukazu je pod **Datem vystavení** počet dní od vystavení a poslední den 40denní lhůty. Kontrola porovnává datum s dneškem; neověřuje, zda už první návštěva proběhla. Datum expirace nemění.
-
-Obě funkce lze vypnout v **+ → Moduly**.
-
-## Příprava návštěvy
-
-1. Na kartě klienta klikněte na **Najít termín**.
-2. U nalezeného času zvolte **Připravit návštěvu**.
-3. Počkejte na dokončení bez klikání a psaní do stránky.
-4. Zkontrolujte klienta, službu, terapeuta, místnost, délku, datum a čas. Návštěvu uložte tlačítkem Fyzionu.
-
-Skript doplňuje původní formulář a kontroluje dostupnost před vyplněním i po něm. Návštěvu sám neukládá. U délky 60 minut vyberte službu ručně; ruční výběr může být potřeba také při nejednoznačné nabídce.
-
-Po přerušení mohou ve formuláři zůstat částečně vyplněné údaje. Pokud příprava nemůže použít otevřený formulář, zavřete jej a spusťte ji znovu z karty klienta.
-
-Průběžné zprávy lze vypnout přes **+ → Moduly → Zobrazovat hlášky přípravy návštěvy**. Výsledek a chyba ve stable zůstávají viditelné.
-
-## Závěrečné zprávy
-
-### Čištění textu
-
-Volba **Závěrečná zpráva bez termínů a pozdravu** odstraní rozpoznané přehledy termínů, administrativní výpisy výkonů a závěr od samostatného **S pozdravem**. Klinický text a souhrnný počet návštěv ponechá.
-
-Úprava se provádí přímo v editoru a projeví se při následném uložení i odeslání. Před uložením zprávu zkontrolujte. **Vrátit odstraněné části** obnoví původní text, pokud jste jej mezitím ručně nezměnili, a vypne automatické čištění.
-
-### Úsporný tisk A4
-
-U zprávy zapněte **Úsporný tisk závěrečné zprávy na A4** a použijte **vytisknout**. Velikost písma lze upravit. Delší zpráva pokračuje na dalších stranách; text se neořezává.
-
-Pro úsporné PDF zvolte v tiskovém dialogu **Uložit jako PDF**. Tato tisková úprava nemění původní tlačítko pro uložení PDF do karty pacienta. Po vypnutí se vrátí běžný tisk Fyzionu.
-
-Obě funkce mají přepínače také v **+ → Moduly**.
-
-## Kalendář a vzhled
-
-### Zvýraznění KEŠ
-
-V **+ → Vzhled Fyzionu** zapněte **Barevně odlišit události se štítkem KEŠ** a vyberte **Barvu událostí KEŠ**. Výchozí barva je světle oranžová.
-
-Zvýrazní se události s přiřazeným štítkem **KEŠ**. Pouhá zmínka v názvu události nestačí. Barva se ukládá v prohlížeči a reaguje na změny kalendáře. U šrafované události má barva KEŠ přednost, šrafovací vzor zůstává.
-
-Zvýraznění nemění data událostí ani pravidla hledání termínů.
-
-### Další nastavení vzhledu
-
-V **+ → Vzhled Fyzionu** lze nastavit barvu volna a šrafovaných událostí, časové popisky, skrývání náhledu při najetí, původního tlačítka **+ Návštěva** a nabídky **Stav návštěvy**. Zobrazení lichého či sudého týdne se zapíná v **+ → Moduly**.
-
-### Zobrazit terapeuty
-
-- **Právě pracují:** vybere terapeuty podle aktuálního času v Praze, pracovní doby a probíhajících událostí.
-- **Dnes pracují:** přepne kalendář na dnešek a vybere terapeuty s dnešními událostmi, včetně volna a přesčasů.
-- **Zobrazit všechny terapeuty:** zobrazí osoby povolené v nastavení.
-- **Skrýt všechny terapeuty:** skryje jejich sloupce.
-
-Tyto volby mění zobrazení kalendáře. Výběr terapeutů pro hledání termínů je samostatný.
-
-## Nastavení a přenos
-
-Pod tlačítkem **+** najdete moduly, vzhled, výchozí délku a rozsah hledání i seznam terapeutů dostupných pro hledání.
-
-**Přenos na jiný počítač** umožňuje export a import společného nastavení a návrat panelu na výchozí místo. Export zahrnuje také barvu KEŠ a ID trvale skrytých terapeutů. Neobsahuje údaje pacientů ani celé rozepsané zadání hledání.
-
-Volby tisku a čištění zprávy a doplňkové přepínače FT se ukládají samostatně a nejsou součástí tohoto exportu. Nastavení platí pro profil prohlížeče, není oddělené podle účtu či pracoviště. Vymazáním dat webu se může ztratit.
-
-## Omezení
-
-- Nalezený termín není rezervace. Hledání neověřuje dostupnost místnosti ani kolize klienta u jiných terapeutů.
-- Skript používá přihlášení do Fyzionu. Přihlašovací údaje neukládá do nastavení ani exportu a neobsahuje vlastní analytiku.
-- Je určený pro desktopový prohlížeč. Změny Fyzionu mohou vyžadovat aktualizaci skriptu.
-
-## Řešení potíží
-
-| Problém | Co zkontrolovat |
-| --- | --- |
-| Doplněk není vidět | Zapnutý skript a oprávnění Tampermonkey; potom obnovte stránku. |
-| Chybějí terapeuti | Otevřete kalendář a zkontrolujte **Terapeuti dostupní pro hledání** v nastavení. |
-| Přesčas se nenabízí | Zapnutí přesčasů, vybrané terapeuty, dostupnost klienta a rozsah hledání. |
-| „Pracuje v TS“ se nabízí jako volný čas | Verzi stable 1.8.19, název a přiřazení události. Obnovte stránku a spusťte nové hledání. |
-| KEŠ nemá vybranou barvu | Zapnutí zvýraznění a přiřazený štítek KEŠ. Vypněte starý styl ve Stylusu nebo další kopie skriptu. |
-| Hledání vyžaduje datum poukazu | Vyplňte **Vystavení FT poukazu**, nebo vypněte **První návštěva do 40 dní**. |
-| Příprava návštěvy se zastavila | Zavřete formulář a spusťte ji znovu z karty správného klienta. Během přípravy neklikejte ani nepište. |
-| Služba se nevybrala správně | Vyberte ji ručně a zkontrolujte délku i čas. |
-
-Při hlášení chyby přiložte verzi, postup a chybovou hlášku. Ze snímků odstraňte údaje pacientů.
+Fyzion+ 2.1.4
+Rozšíření Fyzionu pro každodenní provoz rehabilitace
+
+Fyzion+ je nezávislý userscript pro Tampermonkey, který rozšiřuje webovou aplikaci Fyzion o plánování, vyhledávání volných termínů, zobrazení terapeutů, blokace porad a svátků, urychlení objednávání a další praktické funkce.
+
+Verze: 2.1.4 · Jazyk: čeština · Vydání: 21. 12. 2026
+Instalace
+⬇ Nainstalovat nebo aktualizovat Fyzion+
+1. Nainstalujte rozšíření Tampermonkey pro Chrome nebo Edge.
+2. Pokud prohlížeč vyžaduje povolení spouštění uživatelských skriptů, povolte je pro Tampermonkey.
+3. Otevřete instalační odkaz výše a potvrďte instalaci, případně aktualizaci.
+4. Otevřete Fyzion, obnovte stránku a načtěte kalendář.
+5. Přes růžové tlačítko + vlevo nahoře otevřete Nastavení Fyzion+ a zkontrolujte verzi 2.1.4.
+Při ruční instalaci lze celý obsah souboru fyzion-helper.user.js vložit do editoru existujícího skriptu v Tampermonkey, uložit (Ctrl+S) a obnovit Fyzion (Ctrl+F5). Nemějte současně zapnuté dvě kopie Fyzion+.
+Aktualizace na dalších počítačích
+Skript obsahuje aktualizační adresu tohoto repozitáře. Na počítačích se stejnou instalací spusťte kontrolu aktualizací v Tampermonkey nebo znovu otevřete instalační odkaz. Automatická kontrola závisí na nastavení správce skriptů.
+
+Novou verzi nejprve ověřte na jedné pracovní stanici. Při aktualizaci existující instalace zůstávají lokální preference, blokace porad a uložený profil nativního zápisu zachované; nemažte úložiště prohlížeče.
+Hlavní funkce
+Modul	Popis
+Volné termíny	Hledání až 180 dní dopředu podle délky návštěvy, terapeutů, preferovaných dní a časů. Respektuje pracovní dobu, události, poradní blokace a svátky.
+Série návštěv	Návrhy více termínů a alternativ s možností preferovat stejného terapeuta.
+Nejbližší volný termín	Rychlé hledání 30minutového termínu podle zvoleného terapeuta a časových preferencí.
+Náhled dostupnosti	Přehled pracovní doby, obsazených intervalů a ověření dostupnosti před otevřením termínu.
+Objednání z karty klienta	Připraví novou návštěvu na základě vybraného termínu a zachová klienta předvyplněného Fyzionem.
+Nejbližší návštěva klienta	Zvýrazní nejbližší plánovanou nezrušenou návštěvu i v dalších stránkách seznamu.
+Zobrazit terapeuty	Nabídka pod nativním výběrem terapeutů: právě pracují, dnes pracují, zobrazit všechny, skrýt všechny.
+Výběr terapeutů	Uložení terapeutů zahrnutých do hledání volných termínů.
+Porady	Jednorázová hromadná blokace pro všechny nebo vybrané terapeuty; ověřené vytvoření nativní události Porada.
+Státní a ostatní svátky	Automatická blokace 13 různých českých svátečních dní včetně Velkého pátku a Velikonočního pondělí.
+Lichý / sudý týden	Číslo a parita týdne podle ISO 8601 v kalendáři i při plánování porad.
+FT poukazy	Počítadlo nastavené 40denní lhůty, upozornění na datum a přehled jedinečných návštěv s výkony u poukazu.
+Závěrečné zprávy	Úsporný tisk A4 a volitelné čištění rozpoznaného seznamu termínů, výkonů a podpisového závěru.
+Vzhled Fyzionu	Kontrast volna, šrafování, časové popisky, štítky KEŠ, kódy pojišťoven a skrytí vybraných prvků.
+Nastavení	Export a import konfigurace a blokací, místní aktualizátor a volitelná práce s místní složkou Google Drive.
+Volitelné moduly a vzhled lze upravit přes + → Nastavení Fyzion+. Automatická blokace svátků zůstává aktivní.
+Porady – hromadná blokace
+Od verze 2.1.4 je modul dostupný v kalendáři přes:
+
++ → Porady – hromadná blokace
+
+Samostatné fialové tlačítko již není součástí kalendáře. Sekce porad i podsekce nastavení nativního zápisu jsou po načtení stránky sbalené.
+Naplánování porady
+1. Rozbalte modul Porady – hromadná blokace.
+2. Zvolte datum, čas od–do a terapeuty. Zobrazuje se číslo a parita ISO týdne.
+3. Klikněte na Přidat blokaci + zapsat Poradu.
+4. Pokud je nativní zápis připraven, zkontrolujte a potvrďte seznam terapeutů.
+5. Vyčkejte na výsledek Server Fyzion: ověřeno X/Y a obnovte kalendář.
+Porada se ukládá jako jednorázová blokace. Nejde o opakování každého sudého nebo lichého týdne. Modul po naučení vytvoří skutečnou blokující událost Porada ve Fyzionu, nikoli návštěvu fiktivního klienta.
+
+Skript kontroluje existující události, nezakládá jejich přesné duplicity a ověřuje výsledek zpětným načtením kalendáře. Pokud zápis selže nebo není potvrzen, zastaví další zápisy v dané dávce. Místní blokace zůstává uložena; po kontrole lze použít Ověřit / vytvořit ve Fyzionu.
+Pozor: volba „Všechny terapeuty“ zahrnuje všechny uživatele dostupné v seznamu kalendářových zdrojů API, ne pouze právě zobrazené sloupce nebo vybranou pobočku. Při plánování pro konkrétní pracoviště vyberte jednotlivé terapeuty a před potvrzením zkontrolujte jejich seznam.
+
+První naučení nativního zápisu API
+Naučení je potřeba pouze tehdy, když v podsekci Nastavení nativního zápisu není připravený profil pro aktuální prohlížeč a seznam terapeutů.
+1. V modulu Porady nastavte datum, přesný čas a jednoho terapeuta, ideálně jiného než přihlášeného uživatele.
+2. Rozbalte Nastavení nativního zápisu a klikněte na Naučit nativní zápis.
+3. Přímo ve Fyzionu pro stejného terapeuta a termín vytvořte úplně nové Volno (Dovolená). Vypněte „Celý den“, do popisu napište přesně Porada a uložte. Nepoužívejte klienta, návštěvu ani nepravidelnou pracovní dobu.
+4. Počkejte na stav Naučeno a ověřeno v kalendáři.
+5. Ověřte první automatický zápis pro jednoho dalšího terapeuta a až potom používejte hromadné blokace.
+Při neúspěchu zkontrolujte stav v panelu a použijte Zkopírovat diagnostiku. Diagnostika neobsahuje přihlašovací údaje ani data klientů. Již ručně vytvořená událost zůstává v kalendáři; nevytvářejte ji znovu.
+
+Naučený formát se ukládá v konkrétním prohlížeči podle aktuálního seznamu terapeutů. Běžný export konfigurace tento profil nepřenáší. Na nové stanici nebo při změně seznamu terapeutů může být potřeba nové naučení, pokud se z ní budou vytvářet další nativní porady.
+Změna nebo odstranění porady
+- Místní blokace lze upravovat a odstraňovat v seznamu naplánovaných blokací.
+- Změna nebo smazání místní blokace automaticky nemění ani nemaže dříve vytvořenou nativní událost. Původní událost upravte či odstraňte přímo ve Fyzionu.
+- Existující objednané návštěvy se automaticky neruší ani nepřesouvají.
+- Ověřená nativní Porada je v kalendáři Fyzionu nezávisle na tom, zda je Fyzion+ zapnuté. Místní blokace a vizuální překryv se ukládají do prohlížeče.
+Pravidla dostupnosti
+- Kalendářové události (návštěvy, volno, obědy, porady atd.) blokují hledání volných termínů.
+- Výjimkou je událost pojmenovaná Přesčas typu ExtraOfficeHours, která při zapnuté volbě zahrnutí přesčasů rozšiřuje pracovní dobu.
+- Při neúplných nebo nejednoznačných údajích se termín neprohlašuje za ověřený.
+- Datum a čas se počítají v časovém pásmu Europe/Prague.
+- Pobočky spravuje samotný Fyzion. Staré přepínače „Pracuje v Borovanech“ a „Pracuje v TS“ byly odstraněny.
+Automatické blokování svátků
+Fyzion+ blokuje při hledání i kontrole rezervace 13 svátečních kalendářních dní:
+-
+  1. ledna, 1. května, 8. května
+-
+  5. a 6. července
+-
+  28. září, 28. října a 17. listopadu
+- 24., 25. a 26. prosince
+- Velký pátek a Velikonoční pondělí (počítají se automaticky podle roku)
+Blokace svátků platí i při zapnutém přesčasu a kontroluje také návštěvu přesahující půlnoc do svátku, pokud je datum, čas a délka ve formuláři jednoznačná. Tato blokace je funkcí Fyzion+, nikoli automatickým vytvářením nativních svátečních událostí na serveru.
+Objednávání z karty klienta
+Po aktivaci modulu na kartě klienta vyberte nabídnutý termín a klikněte na Připravit návštěvu.
+Délka	Služba
+15 min	Terapie (15 min)
+30 min	Terapie (30 min)
+45 min	Komplexní terapie 45 min
+Jiná délka	Ruční výběr služby
+Skript rozlišuje i služby se stejným názvem podle délky. Připravuje datum, čas, terapeuta a službu; klienta předvyplněného Fyzionem zachovává. Místnost ponechává na nativním výběru nebo ručním doplnění.
+
+Návštěva se automaticky neukládá. Před uložením zkontrolujte všechny údaje a případné upozornění na obsazenost.
+Nastavení, záloha a přenos
+Nabídka + obsahuje nastavení modulů, vzhledu, hledání, porad a přenosu konfigurace.
+- Export nastavení / Import nastavení: přenese lokální preference mezi pracovními stanicemi. Před importem si vytvořte zálohu.
+- Export blokací / Import blokací: přenese pouze seznam porad; import nahradí místní seznam, nezaloží nové události na serveru bez potvrzení.
+- Nativní porady: jednou ověřené události se načítají z Fyzionu. Není nutné je vytvářet znovu na každém počítači.
+- Lokální profil API: nepřenáší se standardním exportem, protože je vázaný na prostředí prohlížeče a seznam zdrojů.
+- JSON aktualizátor: slouží k místním schváleným opravám skriptu. Při běžné aktualizaci z GitHubu jej nepotřebujete.
+- Google Drive: může využívat uživatelem vybranou místní synchronizovanou složku; nejde o vlastní cloudový server Fyzion+.
+Interní exporty nastavení mohou obsahovat ID terapeutů a názvy porad. Nenahrávejte je do veřejného repozitáře.
+Historie verzí
+2.1.4 – přehlednější kalendář
+- Modul Porady přesunut pod tlačítko +.
+- Odstraněna samostatná plovoucí dlaždice Porady.
+- Sekce nativního naučení a diagnostiky sbalena a doplněna krátkým stavem.
+- Logika API, ochrana proti duplicitám a uložený profil zůstávají stejné.
+2.1.0–2.1.3 – nativní porady a terapeuti
+- Doplněno ověřené vytváření nativních blokujících porad bez klienta.
+- Opraveno rozpoznávání data, konce události a cílových terapeutů z nativního požadavku.
+- Ošetřeno pole určené pro místnost nepravidelné pracovní doby.
+- Doplněna bezpečná diagnostika, kontrola duplicit a ověřování zápisu.
+- Modul Zobrazit terapeuty přesunut pod nativní výběr uživatelů.
+2.0.0 – stabilizace
+- Kompletní kontrola svátků a dostupnosti včetně přesahu do dalšího dne.
+- Odstraněny zastaralé přepínače poboček.
+- Opraveno hledání, práce s filtrem terapeutů, předvyplnění návštěvy, import/export a další moduly.
+Ověření a omezení
+Vydání 2.1.4 prošlo 11 automatizovanými regresními sadami se syntetickými daty. Nativní vytvoření porad bylo v předchozí verzi 2.1.3 pilotně potvrzeno v živém Fyzionu pro jednoho terapeuta i hromadně (28/28). Verze 2.1.4 tuto ověřenou logiku zápisu nemění.
+
+Volitelný vizuální test v Chromium nebyl při sestavení spuštěn; nové umístění modulu ověřte na pracovní stanici. Změny samotného Fyzionu mohou v budoucnu ovlivnit kompatibilitu. Při nejasném výsledku zkontrolujte nativní kalendář.
+
+FT počítadlo nenahrazuje ověření platnosti poukazu ani metodiky pojišťovny. Čištění a úsporný tisk závěrečných zpráv kontrolujte před uložením nebo předáním.
+Bezpečnost a soukromí
+Fyzion+ je neoficiální, nezávislé rozšíření. Nemá vlastní server pro uchovávání klinických dat, neobchází oprávnění Fyzionu a nativní porady zapisuje prostřednictvím přihlášené relace až po výslovném potvrzení uživatele. Běžná nastavení jsou uložena lokálně v prohlížeči.
+
+Při hlášení problémů nepřikládejte údaje pacientů, autentizační tokeny ani kompletní síťové záznamy. Použijte anonymizovanou diagnostiku modulu a číslo verze skriptu.
+
+Pokud rozšíření nefunguje, lze jej vypnout v Tampermonkey a po obnovení stránky používat nativní Fyzion.
+Repozitář: bruhaedwin/Fyzion_upravy
